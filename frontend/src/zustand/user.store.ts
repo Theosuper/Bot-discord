@@ -1,20 +1,24 @@
+import type { AuthResponse } from "@/requests/auth.request";
 import { create } from "zustand";
 
-type UserAuth = {
-  id: number;
-  nome: string;
-  email: string;
-  token: string;
-};
-
 interface UserStore {
-  user: UserAuth | null;
-  setUser: (user: UserAuth) => void;
+  user: AuthResponse | null;
+  setUser: (user: AuthResponse) => void;
   renoveUser: () => void;
 }
-
+function getStoredUser(): AuthResponse | null {
+  try {
+    const saved = localStorage.getItem("auth");
+    if (!saved) {
+      return null;
+    }
+    return JSON.parse(saved);
+  } catch (error) {
+    return null;
+  }
+}
 export const useUserStore = create<UserStore>((set) => ({
-  user: null,
-  setUser: (user: UserAuth) => set({ user }),
+  user: getStoredUser(),
+  setUser: (user: AuthResponse) => set({ user }),
   renoveUser: () => set({ user: null }),
 }));

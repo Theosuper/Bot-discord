@@ -24,15 +24,13 @@ function LoginPage() {
   const { setUser } = useUserStore();
   const navigate = useNavigate();
   async function handleLogin() {
-    const resposta = loginIntoApp({
+    const answer = await loginIntoApp({
       password: formulario.password,
       email: formulario.email,
     });
-    setUser(resposta);
+    setUser(answer);
     navigate({ to: "/chat" });
-    useNavigate;
   }
-  meRequest();
   return (
     <div className="w-full h-full flex items-center justify-center">
       <Card className="w-128 p-4">

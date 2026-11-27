@@ -5,12 +5,15 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { LoginDto, RegisterDto } from './auth.dto.js';
 //biblioteca de criar criptografia
 import * as bcript from 'bcrypt';
+import { JwtService } from '@nestjs/jwt';
+import { JwtPayload } from './auth.guard.js';
 
 @Injectable()
 export class AuthService {
   constructor(
     @InjectRepository(UserEntity)
     private readonly userRepository: Repository<UserEntity>,
+    private readonly jwtService: JwtService,
   ) {}
 
   getInitialMessage() {
@@ -40,7 +43,16 @@ export class AuthService {
     const user = await this.userRepository.findOne({
       where: { id: userWithPassword.id },
     });
-    return user;
+
+    if (!user) {
+      throw new BadRequestException('Não existe um usuário');
+    }
+
+    const jwtpayload: JwtPayload = { id: user.id };
+    const token = await this.jwtService.signAsync(jwtpayload, {
+      expiresIn: '7h',
+    });
+    return { user, token };
   }
 
   async register(payload: RegisterDto) {
@@ -70,6 +82,14 @@ export class AuthService {
     });
 
     const user = await this.userRepository.findOneBy({ id: newUser.id });
-    return user;
+    if (!user) {
+      throw new BadRequestException('Usuário não encontrado');
+    }
+
+    const jwtpayload: JwtPayload = { id: user.id };
+    const token = await this.jwtService.signAsync(jwtpayload, {
+      expiresIn: '7h',
+    });
+    return { user, token };
   }
 }

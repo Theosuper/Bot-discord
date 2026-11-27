@@ -1,16 +1,41 @@
 import { API_Routes } from "./api-routes";
 import apiRequest from "./axios";
-
-export const loginIntoApp = (data: { email: string; password: string }) => {
-  return apiRequest.post(API_Routes.AUTH.LOGIN, data);
+export type AuthResponse = {
+  user: UserType;
+  token: string;
 };
-export const registerIntoApp = (data: {
+export type UserType = {
+  id: number;
+  name: string;
+  email: string;
+  createdAt: Date;
+};
+
+export const loginIntoApp = async (data: {
+  email: string;
+  password: string;
+}) => {
+  const loginResponse: AuthResponse = await apiRequest.post(
+    API_Routes.AUTH.LOGIN,
+    data,
+  );
+  const converted = JSON.stringify(loginResponse);
+  localStorage.setItem("auth", converted);
+  return loginResponse;
+};
+export const registerIntoApp = async (data: {
   email: string;
   name: string;
   password: string;
   confirmPassword: string;
 }) => {
-  return apiRequest.post(API_Routes.AUTH.REGISTER, data);
+  const registerResponse: AuthResponse = await apiRequest.post(
+    API_Routes.AUTH.REGISTER,
+    data,
+  );
+  const converted = JSON.stringify(registerResponse);
+  localStorage.setItem("auth", converted);
+  return registerResponse;
 };
 
 export const meRequest = () => {

@@ -29,15 +29,14 @@ function RegisterPage() {
   const { setUser } = useUserStore();
   const navigate = useNavigate();
   async function handleRegister() {
-    const resposta = registerIntoApp({
+    const answer = await registerIntoApp({
       password: formulario.password,
       email: formulario.email,
       name: formulario.name,
       confirmPassword: formulario.confirmPassword,
     });
-    setUser(resposta);
+    setUser(answer);
     navigate({ to: "/chat" });
-    useNavigate;
   }
 
   return (
@@ -46,7 +45,6 @@ function RegisterPage() {
         <CardTitle className="flex items-center justify-center">
           Logar no Discord bot
         </CardTitle>
-
         <Label>Email</Label>
         <Input
           placeholder="teste@gmail.com"
