@@ -1,5 +1,10 @@
+import { AppSidebar } from "@/components/app-sidebar";
+import { ToggleSidebar } from "@/components/ToggleSidebar";
+import { Button } from "@/components/ui/button";
+import { SidebarProvider, useSidebar } from "@/components/ui/sidebar";
 import { useUserStore } from "@/zustand/user.store";
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
+import { SidebarIcon } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated")({
   component: RouteComponent,
@@ -14,5 +19,15 @@ export const Route = createFileRoute("/_authenticated")({
 });
 
 function RouteComponent() {
-  return <div></div>;
+  return (
+    <>
+      <SidebarProvider>
+        <AppSidebar />
+        <main>
+          <ToggleSidebar />
+          <Outlet />
+        </main>
+      </SidebarProvider>
+    </>
+  );
 }
