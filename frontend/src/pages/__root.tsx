@@ -8,7 +8,7 @@ export const Route = createRootRoute({
 function RootComponent() {
   return (
     <React.Fragment>
-      <div className="bg-primary h-[100vh] w-[100vw]">
+      <div className="bg-background text-foregrounds h-[100vh] w-[100vw]">
         <Outlet />
       </div>
     </React.Fragment>

@@ -29,13 +29,13 @@ import { SidebarNavgator } from "./sidebarNavgator";
 export function AppSidebar() {
   return (
     <Sidebar>
-      <SidebarHeader className="bg-gray-200">Super nome</SidebarHeader>
+      <SidebarHeader>Super nome</SidebarHeader>
       <SidebarContent className="">
         <SidebarNavgator name="Usuários" route="/users" />
         <SidebarNavgator name="chat" route="/chat" />
         <SidebarNavgator name="configurações" route="/config" />
       </SidebarContent>
-      <SidebarFooter className="bg-primary text-secondary">
+      <SidebarFooter>
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton>

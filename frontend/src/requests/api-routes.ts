@@ -4,4 +4,7 @@ export const API_Routes = {
     REGISTER: "/auth/register",
     ME: "/auth/me",
   },
+  USERS: {
+    LIST: "/users/list",
+  },
 };
