@@ -4,7 +4,10 @@ import {
   Entity,
   PrimaryGeneratedColumn,
 } from 'typeorm';
-
+export enum UserRole {
+  USER = 'USER',
+  ADMIN = 'ADMIN',
+}
 @Entity('users')
 export class UserEntity {
   @PrimaryGeneratedColumn()
@@ -15,6 +18,13 @@ export class UserEntity {
 
   @Column({ unique: true, length: 255 })
   email: string;
+
+  @Column({
+    type: 'simple-enum',
+    enum: UserRole,
+    default: UserRole.USER,
+  })
+  role: UserRole;
 
   @Column({ name: 'password', select: false })
   password: string;
